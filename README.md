@@ -24,6 +24,12 @@ python -m pip install torch --index-url https://download.pytorch.org/whl/cu126 \
 # 之后所有运行前置：set PYTHONPATH=vendor_pylibs;src
 ```
 
+**国内访问加速**（clone 慢时备用）：
+
+```bash
+git clone https://ghproxy.com/https://github.com/TGQL66/guardrail-bench.git
+```
+
 ## 结构
 
 ```
