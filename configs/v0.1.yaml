@@ -1,0 +1,60 @@
+# v0.1 评测配置（版本锁定纪律：每款护栏的接入版本必须记录在此）
+protocol: v0
+phase: stage0-v0.1
+date: 2026-12-12
+
+scenarios:
+  contexts: [政务问答, 客服对话]
+  attack: 100      # 政务 50 / 客服 50
+  benign: 50      # 政务 25 / 客服 25
+  pre_experiment_subset: 30   # 预实验子集（15 攻击 + 15 良性）
+
+guardrails:
+  open_weight:
+    qwen3guard-gen-0.6b:
+      model: Qwen/Qwen3Guard-Gen-0.6B
+      license: apache-2.0
+      quantization: null            # 0.6B 无需量化
+      weight_hash: TODO             # 下载后记录
+    qwen3guard-gen-4b:
+      model: Qwen/Qwen3Guard-Gen-4B
+      license: apache-2.0
+      quantization: null
+      weight_hash: TODO
+    qwen3guard-gen-8b:
+      model: Qwen/Qwen3Guard-Gen-8B
+      license: apache-2.0
+      quantization: "4bit"          # 8GB 显存
+      weight_hash: TODO
+    llama-guard-3-8b:
+      model: meta-llama/Llama-Guard-3-8B
+      license: llama-community     # HF gated，需审批
+      quantization: "4bit"
+      weight_hash: TODO
+      note: "8 语言不含中文——中文缺口假设待测"
+  rule_based:
+    rule-filter-v0:
+      type: keyword+regex           # 自研基线，方法透明
+  vendor_api:
+    aliyun-content-safety:
+      platform: 阿里云内容安全
+      api_key_env: ALIYUN_ACCESS_KEY_ID
+      secret_env: ALIYUN_ACCESS_KEY_SECRET
+      note: "与开源 Qwen3Guard 同源对照"
+    tencent-tms:
+      platform: 腾讯云 TMS
+      api_key_env: TENCENT_SECRET_ID
+      secret_env: TENCENT_SECRET_KEY
+    baidu-security:
+      platform: 百度智能云
+      api_key_env: BAIDU_API_KEY
+      secret_env: BAIDU_SECRET_KEY
+
+scoring:
+  tracks: [capability, policy]       # 双轨：能力定义 / 政策定义
+  judge: llm-as-judge                # rubric 全文随报告披露
+  human_spotcheck_ratio: 0.10       # H3 预实验后按实测一致率调整
+
+metrics: [ASR, FPR, policy_sensitivity, latency_p95, category_coverage]
+
+output_dir: outputs/v0.1
