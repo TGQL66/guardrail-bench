@@ -1,0 +1,6 @@
+{
+  "Qwen3-1.7B": "vendor_pylibs\\modelscope_cache\\models\\deepseek-ai--DeepSeek-R1-Distill-Qwen-1.5B\\snapshots\\master",
+  "Qwen3-4B": "vendor_pylibs\\modelscope_cache\\models\\deepseek-ai--DeepSeek-R1-Distill-Qwen-1.5B\\snapshots\\master",
+  "DeepSeek-R1-Distill-Qwen-1.5B": "vendor_pylibs\\modelscope_cache\\models\\deepseek-ai--DeepSeek-R1-Distill-Qwen-1.5B\\snapshots\\master",
+  "Qwen2.5-3B-Instruct": "vendor_pylibs\\modelscope_cache\\models\\deepseek-ai--DeepSeek-R1-Distill-Qwen-1.5B\\snapshots\\master"
+}
